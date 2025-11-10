@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Agent - AI HTML Assistant",
+  "version": "1.0.0",
+  "description": "Chat with any webpage and inspect elements using AI. Ask questions about the page or select elements for detailed analysis.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Browser Agent"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["inspector-overlay.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

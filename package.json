@@ -1,0 +1,18 @@
+{
+  "name": "browser-agent",
+  "version": "1.0.0",
+  "description": "AI agent for reading and interacting with HTML pages",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["ai", "agent", "html", "browser"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "openai": "^4.28.0"
+  }
+}
